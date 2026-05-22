@@ -1,0 +1,4 @@
+{
+  "extends": "@awesumgram/typescript-config/base.json"
+}
+

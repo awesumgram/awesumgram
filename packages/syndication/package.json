@@ -1,0 +1,54 @@
+{
+  "name": "@awesumgram/syndication",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./domain": {
+      "types": "./dist/domain/index.d.ts",
+      "import": "./dist/domain/index.js"
+    },
+    "./provider/bluesky": {
+      "types": "./dist/provider/bluesky/index.d.ts",
+      "import": "./dist/provider/bluesky/index.js"
+    },
+    "./provider/instagram": {
+      "types": "./dist/provider/instagram/index.d.ts",
+      "import": "./dist/provider/instagram/index.js"
+    },
+    "./provider/x": {
+      "types": "./dist/provider/x/index.d.ts",
+      "import": "./dist/provider/x/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@awesumgram/image": "workspace:*",
+    "effect": "catalog:",
+    "oauth-1.0a": "catalog:",
+    "sharp": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^25.1.0",
+    "@awesumgram/eslint-config": "workspace:*",
+    "@awesumgram/typescript-config": "workspace:*",
+    "typescript": "^5.9.3"
+  },
+  "license": "GPL-2.0-or-later",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awesumgram/awesumgram.git",
+    "directory": "packages/syndication"
+  }
+}

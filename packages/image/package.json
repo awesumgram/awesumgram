@@ -1,0 +1,46 @@
+{
+  "name": "@awesumgram/image",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./domain": {
+      "types": "./dist/domain/index.d.ts",
+      "import": "./dist/domain/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "catalog:",
+    "effect": "catalog:",
+    "satori": "catalog:",
+    "sharp": "catalog:"
+  },
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "devDependencies": {
+    "@types/node": "^25.1.0",
+    "@awesumgram/eslint-config": "workspace:*",
+    "@awesumgram/typescript-config": "workspace:*",
+    "typescript": "^5.9.3"
+  },
+  "license": "GPL-2.0-or-later",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awesumgram/awesumgram.git",
+    "directory": "packages/image"
+  }
+}

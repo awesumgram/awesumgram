@@ -1,0 +1,40 @@
+{
+  "name": "@awesumgram/atproto-identity",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./domain": {
+      "types": "./dist/domain/index.d.ts",
+      "import": "./dist/domain/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@atproto/crypto": "catalog:",
+    "@awesumgram/atproto-primitives": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@awesumgram/eslint-config": "workspace:*",
+    "@awesumgram/typescript-config": "workspace:*",
+    "typescript": "^5.9.3"
+  },
+  "license": "GPL-2.0-or-later",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awesumgram/awesumgram.git",
+    "directory": "packages/atproto-identity"
+  }
+}

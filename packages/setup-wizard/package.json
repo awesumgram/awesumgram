@@ -1,0 +1,47 @@
+{
+  "name": "@awesumgram/setup-wizard",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss -i ./src/styles.css -o ./dist/styles.css --minify",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.{ts,tsx}\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vercel/sdk": "^1.0.0",
+    "qrcode": "^1.5.4"
+  },
+  "peerDependencies": {
+    "next": ">=15.0.0",
+    "react": ">=19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "@types/node": "^25.1.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.2.10",
+    "@awesumgram/eslint-config": "workspace:*",
+    "@awesumgram/typescript-config": "workspace:*",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3"
+  },
+  "exports": {
+    ".": "./src/index.tsx",
+    "./styles.css": "./dist/styles.css"
+  },
+  "license": "GPL-2.0-or-later",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awesumgram/awesumgram.git",
+    "directory": "packages/setup-wizard"
+  }
+}

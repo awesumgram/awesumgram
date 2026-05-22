@@ -1,0 +1,81 @@
+{
+  "name": "@awesumgram/atproto-pds",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./domain": {
+      "types": "./dist/domain/index.d.ts",
+      "import": "./dist/domain/index.js"
+    },
+    "./repo": {
+      "types": "./dist/repo/index.d.ts",
+      "import": "./dist/repo/index.js"
+    },
+    "./blob": {
+      "types": "./dist/blob/index.d.ts",
+      "import": "./dist/blob/index.js"
+    },
+    "./http": {
+      "types": "./dist/http/index.d.ts",
+      "import": "./dist/http/index.js"
+    },
+    "./provider/libsql": {
+      "types": "./dist/provider/libsql/index.d.ts",
+      "import": "./dist/provider/libsql/index.js"
+    },
+    "./provider/local": {
+      "types": "./dist/provider/local/index.d.ts",
+      "import": "./dist/provider/local/index.js"
+    },
+    "./provider/turso": {
+      "types": "./dist/provider/turso/index.d.ts",
+      "import": "./dist/provider/turso/index.js"
+    },
+    "./provider/vercel": {
+      "types": "./dist/provider/vercel/index.d.ts",
+      "import": "./dist/provider/vercel/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@atproto/common-web": "catalog:",
+    "@atproto/lex-data": "catalog:",
+    "@atproto/repo": "catalog:",
+    "@atproto/syntax": "catalog:",
+    "@effect/experimental": "catalog:",
+    "@effect/platform": "catalog:",
+    "@effect/sql": "catalog:",
+    "@effect/sql-libsql": "catalog:",
+    "@effect/sql-sqlite-bun": "catalog:",
+    "@vercel/blob": "catalog:",
+    "@awesumgram/atproto-identity": "workspace:*",
+    "@awesumgram/atproto-primitives": "workspace:*",
+    "@awesumgram/image": "workspace:*",
+    "effect": "catalog:",
+    "multiformats": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^25.1.0",
+    "@awesumgram/eslint-config": "workspace:*",
+    "@awesumgram/typescript-config": "workspace:*",
+    "typescript": "^5.9.3"
+  },
+  "license": "GPL-2.0-or-later",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awesumgram/awesumgram.git",
+    "directory": "packages/atproto-pds"
+  }
+}

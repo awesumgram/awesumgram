@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# env / secrets (keep .env.example)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# local runtime data (PDS sqlite + blob store)
+apps/web/data/
+**/blobs/
+
+# build output
+dist/
+.next/
+out/
+build/
+.turbo/
+*.tsbuildinfo
+
+# logs
+*.log
+npm-debug.log*
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,64 @@
+/*
+ * Self-contained styles for the setup wizard. Tailwind v4 with the
+ * `awesum` prefix so every utility is namespaced (awesum:flex, etc.) —
+ * importing this in a consumer that also uses Tailwind can't collide.
+ * Scans this package's own components only.
+ */
+@import "tailwindcss" prefix(awesum);
+@source "./**/*.tsx";
+
+/*
+ * A few bespoke animations the wizard leans on. Named `awesum-*` (plain
+ * classes, not utilities) so they're still collision-safe.
+ */
+@keyframes awesum-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.awesum-rise {
+  animation: awesum-rise 0.35s ease-out both;
+}
+
+@keyframes awesum-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.awesum-float {
+  animation: awesum-float 3s ease-in-out infinite;
+}
+
+@keyframes awesum-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.7;
+  }
+}
+.awesum-pulse {
+  animation: awesum-pulse 1.2s ease-in-out infinite;
+}
+
+.awesum-spin {
+  display: inline-block;
+  animation: awesum-spin 1s linear infinite;
+}
+@keyframes awesum-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

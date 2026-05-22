@@ -1,0 +1,16 @@
+{
+  "extends": "@awesumgram/typescript-config/react-library.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    // This package exports raw source consumed by a bundler (Next/Turbopack),
+    // not a NodeNext dist. Bundler resolution lets extensionless relative
+    // imports resolve the same way in tsc and Turbopack.
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "paths": {
+      "@awesumgram/setup-wizard/*": ["./src/*"]
+    }
+  },
+  "include": ["."],
+  "exclude": ["node_modules", "dist"]
+}

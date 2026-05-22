@@ -1,0 +1,43 @@
+{
+  "name": "@awesumgram/ingest",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./http": {
+      "types": "./dist/http/index.d.ts",
+      "import": "./dist/http/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint",
+    "format": "prettier --write \"**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@awesumgram/atproto-pds": "workspace:*",
+    "@awesumgram/atproto-primitives": "workspace:*",
+    "@awesumgram/image": "workspace:*",
+    "@awesumgram/wiggle": "workspace:*",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@awesumgram/eslint-config": "workspace:*",
+    "@awesumgram/typescript-config": "workspace:*",
+    "sharp": "catalog:",
+    "typescript": "^5.9.3"
+  },
+  "license": "GPL-2.0-or-later",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awesumgram/awesumgram.git",
+    "directory": "packages/ingest"
+  }
+}

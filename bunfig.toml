@@ -1,0 +1,10 @@
+# React Native + CocoaPods can't traverse bun's default isolated symlink
+# layout (.bun/<hash>/node_modules/...). Reanimated 4's podspec in
+# particular walks up from its package directory to find the app's
+# config and assumes a flat hoisted node_modules tree. The hoisted
+# linker writes that flat tree.
+#
+# Affects the whole workspace (root, apps/native, apps/web) but
+# apps/web is hoisted-friendly too — no regression there.
+[install]
+linker = "hoisted"

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "tui",
+  "globalPassThroughEnv": [
+    "VERCEL",
+    "VERCEL_PROJECT_ID",
+    "VERCEL_TEAM_ID",
+    "VERCEL_ACCESS_TOKEN",
+    "VERCEL_GIT_PROVIDER",
+    "VERCEL_GIT_REPO_ID",
+    "VERCEL_GIT_REPO_SLUG",
+    "VERCEL_GIT_REPO_OWNER",
+    "VERCEL_GIT_COMMIT_REF",
+    "VERCEL_GIT_COMMIT_SHA",
+    "PDS_OWNER_DID",
+    "PDS_OWNER_HANDLE",
+    "PDS_SERVICE_ENDPOINT",
+    "PDS_PRIVATE_KEY",
+    "ADMIN_PASSWORD",
+    "ADMIN_SESSION_SECRET",
+    "CONFIG_SECRET_KEY",
+    "LIBSQL_URL",
+    "LIBSQL_AUTH_TOKEN",
+    "BLOB_READ_WRITE_TOKEN",
+    "INGEST_SECRET",
+    "INGEST_BRAND_TEXT",
+    "OAUTH_PUBLIC_URL",
+    "OAUTH_CLIENT_NAME",
+    "FFMPEG_BIN",
+    "CLOUDFLARE_ACCOUNT_ID",
+    "CLOUDFLARE_API_TOKEN",
+    "BSKY_SYNDICATE_HANDLE",
+    "BSKY_SYNDICATE_PASSWORD",
+    "BSKY_SYNDICATE_PDS_URL",
+    "X_HANDLE",
+    "X_CONSUMER_KEY",
+    "X_CONSUMER_SECRET",
+    "X_ACCESS_TOKEN",
+    "X_ACCESS_TOKEN_SECRET",
+    "INSTAGRAM_USER_ID",
+    "INSTAGRAM_ACCESS_TOKEN"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "format": {
+      "dependsOn": ["^format"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
